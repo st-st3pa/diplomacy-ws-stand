@@ -1,0 +1,12 @@
+# Калибровка: эхо-режим как в [3]; ожидаем Socket.IO медленнее ws
+name: ws-rooms-calibration
+seed: 20261211
+mode: echo
+factors:
+  impl: [ws, socketio, go]
+  n: [200]
+repetitions: 5
+randomize_order: true
+pause_seconds: 5
+load: {senders: 200, rate: 5, size: 256, warmup_seconds: 10, duration_seconds: 30, drain_seconds: 2, processes: 1}
+resources: {sut_cpus: 2, sut_mem: 1g, sut_cpuset: "0,1", load_cpus: 2, load_cpuset: "2,3"}

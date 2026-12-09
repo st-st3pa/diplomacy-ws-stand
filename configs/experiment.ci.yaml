@@ -1,0 +1,11 @@
+# Сокращённая конфигурация для CI: проверяет запускаемость и направление эффекта
+name: ws-rooms-ci
+seed: 20261209
+factors:
+  impl: [ws, socketio, go]
+  n: [50]
+repetitions: 3
+randomize_order: true
+pause_seconds: 2
+load: {senders: 10, rate: 5, size: 256, warmup_seconds: 5, duration_seconds: 15, drain_seconds: 2, processes: 1}
+resources: {sut_cpus: 1, sut_mem: 1g, sut_cpuset: "0", load_cpus: 1, load_cpuset: "1"}

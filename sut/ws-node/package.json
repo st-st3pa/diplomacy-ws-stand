@@ -1,0 +1,10 @@
+{
+  "name": "sut-ws-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SUT: сервер переговорной комнаты на Node.js + ws",
+  "main": "server.js",
+  "dependencies": {
+    "ws": "8.18.0"
+  }
+}

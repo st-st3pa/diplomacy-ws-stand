@@ -1,0 +1,50 @@
+# Все версии образов зафиксированы. Реальные digest каждого прогона пишутся в манифест (make pin -- вывести их).
+# Ресурсы SUT и генератора задаются переменными (значения по умолчанию = configs/experiment.yaml).
+services:
+  sut-ws:
+    build: ./sut/ws-node
+    image: diplomacy/sut-ws:1.0
+    cpus: ${SUT_CPUS:-2}
+    mem_limit: ${SUT_MEM:-1g}
+    cpuset: ${SUT_CPUSET:-0,1}
+    expose: ["8000"]
+
+  sut-socketio:
+    build: ./sut/socketio-node
+    image: diplomacy/sut-socketio:1.0
+    cpus: ${SUT_CPUS:-2}
+    mem_limit: ${SUT_MEM:-1g}
+    cpuset: ${SUT_CPUSET:-0,1}
+    expose: ["8000"]
+
+  sut-go:
+    build: ./sut/go
+    image: diplomacy/sut-go:1.0
+    cpus: ${SUT_CPUS:-2}
+    mem_limit: ${SUT_MEM:-1g}
+    cpuset: ${SUT_CPUSET:-0,1}
+    expose: ["8000"]
+
+  load:
+    build: ./load
+    image: diplomacy/load:1.0
+    working_dir: /app
+    cpus: ${LOAD_CPUS:-2}
+    mem_limit: 2g
+    cpuset: ${LOAD_CPUSET:-2,3}
+    volumes: ["./results:/results"]
+    profiles: ["run"]               # запускается только раннером
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    privileged: true
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]

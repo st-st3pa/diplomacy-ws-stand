@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  stand:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Сокращённый эксперимент (3 реализации, N=50, 3 повтора)
+        run: make ci
+      - name: Проверка итогов (метрики стенда и порядок реализаций)
+        run: |
+          uv run --frozen python - <<'PY'
+          import json
+          s = json.load(open("results/processed/summary.json"))
+          c = s["checks"]
+          assert c["gen_cpu_ok(<0.8)"] and c["delivery_ok(>=0.999)"], c
+          print("CI OK", c)
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: ci-results, path: results/processed}

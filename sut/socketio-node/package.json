@@ -1,0 +1,10 @@
+{
+  "name": "sut-socketio-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SUT: сервер переговорной комнаты на Node.js + Socket.IO",
+  "main": "server.js",
+  "dependencies": {
+    "socket.io": "4.8.1"
+  }
+}

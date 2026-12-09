@@ -1,0 +1,23 @@
+# Основной эксперимент ПР4: 3 реализации x 2 размера комнаты x 10 повторов = 60 прогонов
+name: ws-rooms-main
+seed: 20261209
+factors:
+  impl: [ws, socketio, go]
+  n: [50, 200]
+repetitions: 10
+randomize_order: true
+pause_seconds: 10
+load:
+  senders: 10          # K активных отправителей
+  rate: 5              # λ, сообщений/с на отправителя
+  size: 256            # байт
+  warmup_seconds: 20   # в анализ не идёт
+  duration_seconds: 60
+  drain_seconds: 2
+  processes: 1
+resources:             # используются и docker (через переменные compose), и native
+  sut_cpus: 2
+  sut_mem: 1g
+  sut_cpuset: "0,1"
+  load_cpus: 2
+  load_cpuset: "2,3"
