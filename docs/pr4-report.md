@@ -78,8 +78,8 @@ flowchart LR
 Полная версия в README.md репозитория. Кратко:
 
 ```
-git clone <URL> diplomacy-ws-stand && cd diplomacy-ws-stand
-git checkout v1.0
+git clone https://github.com/st-st3pa/diplomacy-ws-stand.git diplomacy-ws-stand && cd diplomacy-ws-stand
+git checkout v1.1
 make doctor && make up && make smoke
 make aa            # A/A-тест
 make experiment    # 60 прогонов, около 2–2,5 ч (в нативном режиме с сокращёнными окнами около 25 мин)

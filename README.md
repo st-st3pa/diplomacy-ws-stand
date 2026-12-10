@@ -11,8 +11,8 @@ Linux (желательно), Docker Engine с Compose v2, [uv](https://docs.ast
 
 ## Воспроизведение (Docker)
 ```bash
-git clone <URL> diplomacy-ws-stand && cd diplomacy-ws-stand
-git checkout v1.0          # тег релиза с результатами
+git clone https://github.com/st-st3pa/diplomacy-ws-stand.git diplomacy-ws-stand && cd diplomacy-ws-stand
+git checkout v1.1          # тег релиза с результатами ПР4
 make doctor                # проверка окружения
 make up                    # сборка образов, запуск cAdvisor и Prometheus
 make smoke                 # серверы отвечают
