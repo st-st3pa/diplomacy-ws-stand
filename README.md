@@ -49,3 +49,16 @@ make down
 Код — git-тег; Python — `uv.lock` (образ генератора ставится по `load/requirements.lock.txt` с хэшами);
 Node — `package-lock.json` и `npm ci`; Go — `go.sum`; образы — точные теги в `docker-compose.yml`,
 `make pin` печатает digest. Сиды: `seed` из конфига (порядок прогонов, отправители, bootstrap).
+
+## Сырые данные основного эксперимента
+Архив (60 прогонов: задержки всех доставок и манифесты) опубликован в релизе v1.1:
+https://github.com/st-st3pa/diplomacy-ws-stand/releases/download/v1.1/diplomacy-ws-raw-20261210.tar.gz
+
+SHA-256: `da337736054d7c28810ca2bb766da8f6a76a2a98b15b0ab273c3d333b0cd11ec`
+
+Проверка и пересчёт статистики без повторного эксперимента:
+```bash
+sha256sum diplomacy-ws-raw-20261210.tar.gz
+mkdir -p results && tar xzf diplomacy-ws-raw-20261210.tar.gz -C results   # появится results/raw
+make analyze
+```
