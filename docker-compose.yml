@@ -29,6 +29,7 @@ services:
     build: ./load
     image: diplomacy/load:1.0
     working_dir: /app
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     cpus: ${LOAD_CPUS:-2}
     mem_limit: 2g
     cpuset: ${LOAD_CPUSET:-2,3}

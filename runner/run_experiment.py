@@ -133,7 +133,8 @@ class Docker:
         r = cfg["resources"]
         self.env = {"SUT_CPUS": str(r["sut_cpus"]), "SUT_MEM": str(r["sut_mem"]),
                     "SUT_CPUSET": str(r["sut_cpuset"]), "LOAD_CPUS": str(r["load_cpus"]),
-                    "LOAD_CPUSET": str(r["load_cpuset"])}
+                    "LOAD_CPUSET": str(r["load_cpuset"]),
+                    "HOST_UID": str(os.getuid()), "HOST_GID": str(os.getgid())}
         self.svc = None
 
     def start_sut(self, impl):
