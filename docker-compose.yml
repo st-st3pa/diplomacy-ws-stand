@@ -26,7 +26,10 @@ services:
     expose: ["8000"]
 
   load:
-    build: ./load
+    build:
+      context: ./load
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
     image: diplomacy/load:1.0
     working_dir: /app
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"

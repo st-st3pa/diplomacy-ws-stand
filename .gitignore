@@ -6,3 +6,4 @@ results/raw_*/
 results/processed_*/
 __pycache__/
 *.pyc
+.env
